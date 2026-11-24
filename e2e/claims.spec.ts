@@ -455,8 +455,8 @@ test.describe('watermarking uses no key', () => {
     await boot(page);
     // Image 1 is the volume as found. Write sector 9 again, image it, then put
     // the previous version back and image it once more: the ciphertext of that
-    // sector's first block goes A, B, A — which is a rollback, read straight
-    // off three disk images with no key involved.
+    // sector's first block goes A, B, A. Its repeated bytes are visible in
+    // the images. The restore is a separate action we observe in this test.
     await page.getByRole('button', { name: /^Sector 9/ }).click();
     await page.fill('#write-text', 'LEDGER 2026-08-04  TRANSFER OUT            250000.00 EUR');
     await page.getByRole('button', { name: 'Write sector' }).click();
@@ -594,4 +594,37 @@ test.describe('the document itself is well formed', () => {
     );
     expect(unnamed).toEqual([]);
   });
+});
+
+test('a write measures UTF-8 bytes and keeps the last valid sector after an oversized input', async ({ page }) => {
+  await boot(page);
+  const input = page.locator('#write-text');
+  const write = page.getByRole('button', { name: 'Write sector' });
+  await input.fill('é'.repeat(256));
+  await write.click();
+  const before = await page.locator('#act-disk .hexline').allTextContents();
+  const log = await page.locator('#log-host').innerText();
+  await input.fill('é'.repeat(257));
+  await write.click();
+  await expect(input).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#write-error')).toContainText('514 UTF-8 bytes');
+  expect(await page.locator('#act-disk .hexline').allTextContents()).toEqual(before);
+  expect(await page.locator('#log-host').innerText()).toBe(log);
+  await input.fill('');
+  await write.click();
+  await expect(page.locator('#write-error')).toBeEmpty();
+  await expect(page.locator('#log-host li').first()).toHaveText('Wrote sector 9: ""');
+});
+
+test('two ordinary writes can return ciphertext to its earlier value', async ({ page }) => {
+  await boot(page);
+  const input = page.locator('#write-text');
+  const original = await input.inputValue();
+  for (const message of ['Library catalogue record', original]) {
+    await input.fill(message);
+    await page.getByRole('button', { name: 'Write sector' }).click();
+    await page.getByRole('button', { name: 'Take a disk image' }).click();
+  }
+  await expect(page.locator('#wm-summary')).toContainText(/[1-9]\d* returned/);
+  await expect(page.locator('#act-watermark .legend')).toContainText('An ordinary rewrite and a restored image can produce the same bytes');
 });

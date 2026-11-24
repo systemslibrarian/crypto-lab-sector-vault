@@ -16,7 +16,7 @@ export function mountWatermarkPanel(ctx: LabContext): { root: HTMLElement; refre
   root.append(
     h('p', { class: 'lede' }, [
       'XTS is deterministic per (sector, block index): the same plaintext block, written to the same place under the same key, always produces the same ciphertext. ',
-      'So two disk images can be diffed directly. Take an image, change something, take another — then read off exactly which 16-byte blocks moved, and which came back to a value they held before.',
+      'So two disk images can be diffed directly. Take an image, change something, take another — then read off exactly which 16-byte blocks differ between images, and which came back to a value they held before.',
     ]),
   );
 
@@ -70,7 +70,7 @@ export function mountWatermarkPanel(ctx: LabContext): { root: HTMLElement; refre
     replace(summaryHost, [
       h('p', {
         class: 'readout-note',
-        text: `${report.snapshotLabels.length} images compared. ${report.changedBlocks} of ${report.totalBlocks} blocks changed at some point; ${report.revertedBlocks} returned to a value they had held before. Derived from ciphertext alone — no key was used, and the analysis function cannot reach one.`,
+        text: `${report.snapshotLabels.length} images compared. ${report.changedBlocks} of ${report.totalBlocks} blocks changed between captured images; ${report.revertedBlocks} returned to a value they had held before. Derived from ciphertext alone — no key was used, and the analysis function cannot reach one.`,
       }),
     ]);
 
@@ -97,7 +97,7 @@ export function mountWatermarkPanel(ctx: LabContext): { root: HTMLElement; refre
       h('ul', { class: 'legend', role: 'list' }, [
         legend('·', 'wm-same', 'unchanged in every image'),
         legend('▲', 'wm-changed', 'changed at least once'),
-        legend('↺', 'wm-reverted', 'returned to an earlier value — a rollback, visible without decrypting'),
+        legend('↺', 'wm-reverted', 'returned to an earlier value. An ordinary rewrite and a restored image can produce the same bytes.'),
       ]),
       revertedList(report.timelines.filter((t) => t.reverted)),
     ]);

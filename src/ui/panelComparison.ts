@@ -54,7 +54,7 @@ export function mountComparisonPanel(): { root: HTMLElement; refresh: () => void
     h('ul', { class: 'notes', role: 'list' }, [
       h('li', { role: 'listitem' }, [
         h('strong', { text: 'The nonce. ' }),
-        `Using the sector number as the GCM nonce needs no storage at all — and reuses one nonce under one key on every rewrite of that sector, which is catastrophic for GCM: it leaks the XOR of the two plaintexts and, worse, the authentication subkey, after which forgery is possible. That is a separate disaster, and Nonce Collision and Nonce Guard already teach it. So the stages above draw ${GCM_NONCE_BYTES * 8} fresh random bits per write and store them. That storage is the cost this act is about.`,
+        `Using the sector number as the GCM nonce needs no storage at all — and reuses one nonce under one key on every rewrite of that sector, which is catastrophic for GCM: it exposes the XOR of the overlapping plaintext bytes and can also compromise authentication. That is a separate disaster, and Nonce Collision and Nonce Guard already teach it. So the stages above draw ${GCM_NONCE_BYTES * 8} fresh random bits per write and store them. That storage is the cost this act is about.`,
       ]),
       h('li', { role: 'listitem' }, [
         h('strong', { text: '"Protected" is load-bearing. ' }),
@@ -121,7 +121,7 @@ export function mountComparisonPanel(): { root: HTMLElement; refresh: () => void
         ...ATTACKS.map((attack) => {
           const cell = findCell(current, construction, attack);
           // Tone tracks SYSTEM INTEGRITY, not the return value: a read that
-          // succeeded and handed back stale or attacker-chosen bytes is an
+          // succeeded and handed back stale or corrupted bytes is an
           // alarm, however cleanly it succeeded. The glyph then separates the
           // two alarm kinds, because "corrupted" and "succeeded, but old" are
           // different things and neither of them is a rejection.
@@ -144,7 +144,7 @@ export function mountComparisonPanel(): { root: HTMLElement; refresh: () => void
         h('table', { class: 'matrix' }, [
           h('caption', {
             class: 'readout-note',
-            text: `Every cell run live. Green means the construction itself refused; red means the read returned attacker-chosen or stale bytes and said nothing. "${current.originalText}" was written, then updated to "${current.updatedText}".`,
+            text: `Every cell run live. Green means the construction itself refused; red means the read returned corrupted or stale bytes and said nothing. "${current.originalText}" was written, then updated to "${current.updatedText}".`,
           }),
           h('thead', {}, [head]),
           h('tbody', {}, body),

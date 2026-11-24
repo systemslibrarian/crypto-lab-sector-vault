@@ -50,7 +50,7 @@ export function scopeCard(): HTMLElement {
     }),
     h('p', {
       class: 'readout-note',
-      text: 'That claim is pinned to XTS, not to full-disk encryption in general. Act 5 names integrity-enabled storage designs that do detect exactly these attacks; a claim that contradicted its own act 5 would be an overclaim.',
+      text: 'That claim is pinned to XTS, not to full-disk encryption in general. In Act 5 a verified tag detects edits, and a protected current version lets the reader reject an old, authentic record.',
     }),
 
     h('h3', { text: 'What is real' }),

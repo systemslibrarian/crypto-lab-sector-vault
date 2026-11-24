@@ -20,8 +20,8 @@ export interface BlockTimeline {
   block: number;
   /**
    * One symbol per snapshot. Equal symbols mean byte-identical ciphertext.
-   * `[0,0,0]` never changed; `[0,1,2]` changed twice; `[0,1,0]` changed and
-   * then went back — a rollback, visible without decrypting anything.
+   * `[0,0,0]` matched at each observation. In `[0,1,2]` each value differs.
+   * In `[0,1,0]` the last equals the first, regardless of how it was written.
    */
   symbols: number[];
   changed: boolean;

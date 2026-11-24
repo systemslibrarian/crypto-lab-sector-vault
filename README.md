@@ -57,9 +57,8 @@ bytes it decrypts are the bytes anybody wrote.
 
 **The negative claim.** *XTS-based, confidentiality-only full-disk encryption
 does not detect adversarial modification or rollback.* It is pinned to XTS, not
-to full-disk encryption in general: act 5 names integrity-enabled storage
-designs that do detect exactly these attacks, and a claim that contradicted its
-own act 5 would be an overclaim. It is asserted as a test, not as prose — see
+to full-disk encryption in general: act 5 demonstrates authenticated sector contents and a separate, protected
+version check for freshness. It is asserted as a test, not as prose — see
 `e2e/claims.spec.ts` and the `NEG-1` case in `src/crypto/xts.test.ts`.
 
 **Not production cryptography.** A teaching demo, running entirely in the
@@ -93,7 +92,7 @@ exists to be broken. Do not use it to protect anything.
 5. **Watermarking.** XTS is deterministic per (sector, block index), so two disk
    images can be diffed directly. Take snapshots and read off, with no key,
    exactly which 16-byte blocks changed and which returned to a value they held
-   before — a rollback, visible from the ciphertext alone.
+   before. Restoring an image and writing the original contents again look alike.
 6. **What integrity would actually buy you.** Three attacks against three
    constructions, all nine cells run live when the panel renders:
 
@@ -118,8 +117,9 @@ exists to be broken. Do not use it to protect anything.
   metadata. It is the right answer to that constraint and it is a good one:
   position-bound, zero-expansion, parallel, seekable.
 - **Use it alongside something else** when the threat model includes an attacker
-  who can *write* to the storage. dm-integrity, filesystem checksumming and T10
-  Protection Information all exist because that combination is common.
+  who can *write* to the storage. Use authenticated data and sector identity.
+  Detecting replay also requires a trusted freshness reference. Ordinary unkeyed
+  checksums help detect accidental damage and can be recomputed by a malicious writer.
 - **Do NOT use XTS** as if it were authenticated encryption. It carries no tag,
   and there is no configuration, key size or library that adds one. If you need
   to know that stored data is unmodified and current, you need a tag, a nonce
@@ -156,14 +156,14 @@ The attacks the page lets you run, and what each one costs in the real world:
   consistent and out of date. Revoked credentials come back. A patched
   configuration un-patches itself. A balance returns to what it was.
 - **Watermarking and change tracking.** Determinism per (sector, block index)
-  means anyone holding two disk images learns which blocks changed and when,
+  means two images reveal which blocks differ at the two observation times,
   without a key. How much that costs depends entirely on what the plaintext is:
   a database index changing on a schedule leaks a great deal, a compressed
   archive almost nothing.
 - **The nonce trap in the fix.** The obvious way to add GCM to a disk — use the
   sector number as the nonce — reuses one nonce under one key on every rewrite,
-  which leaks the XOR of the plaintexts and the authentication subkey, after
-  which forgery is possible. That is a worse failure than the one being fixed.
+  which exposes the XOR of the overlapping plaintext bytes and can compromise
+  authentication. That is a worse failure than the one being fixed.
   See [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/)
   and [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/).
 - **The trusted store in the fix.** A version counter only defeats rollback if
@@ -228,7 +228,7 @@ The a11y and claims suites need a browser once:
 
 ## Build & Verify
 
-`npm test` runs **159 unit tests** across 14 files. **24 original tests are
+`npm test` runs **161 unit tests** across 15 files. **24 original tests are
 known-answer tests against published vectors**, covering 16 vectors in total:
 
 | Source | File | What is pinned |
@@ -279,7 +279,7 @@ measures non-text contrast per border side, and checks reflow, which axe has no
 rule for. `e2e/nontext-baseline.ts` is **empty**, and that is the terminal state
 of its ratchet rather than an unrun check.
 
-`npm run test:claims` runs **23 tests that check the page tells the truth**,
+`npm run test:claims` runs **25 tests that check the page tells the truth**,
 built on independent re-derivation rather than internal agreement: the tweak
 ladder is re-checked with BigInt shifts instead of the source's byte-at-a-time
 carry chain, the damaged-block counter against an independent count of the cells

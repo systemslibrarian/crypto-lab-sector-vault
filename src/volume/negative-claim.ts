@@ -4,8 +4,8 @@
  *
  * Scoped to the construction, deliberately. "Full-disk encryption does not
  * detect modification" would be false, and contradicted by act 5 of this very
- * lab — dm-integrity, filesystem checksumming and T10 Protection Information
- * all detect exactly these attacks. The claim is about XTS.
+ * lab. Authenticated sector identity and a protected current version can
+ * detect both edits and replay. The claim is about XTS.
  */
 export const NEGATIVE_CLAIM_ID = 'NEG-1';
 

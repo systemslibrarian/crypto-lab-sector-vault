@@ -51,7 +51,7 @@ export function mountDiskPanel(ctx: LabContext): { root: HTMLElement; refresh: (
   const writeInput = h('input', {
     type: 'text',
     id: 'write-text',
-    maxlength: String(SECTOR_BYTES),
+    'aria-describedby': 'write-error',
     autocomplete: 'off',
     spellcheck: 'false',
   }) as HTMLInputElement;
@@ -59,8 +59,21 @@ export function mountDiskPanel(ctx: LabContext): { root: HTMLElement; refresh: (
   const writeButton = h('button', { type: 'button', class: 'primary', id: 'write-sector' }, [
     'Write sector',
   ]) as HTMLButtonElement;
+  const writeError = h('p', { id: 'write-error', class: 'readout-note', role: 'status' });
+  function clearWriteError(): void {
+    writeInput.removeAttribute('aria-invalid');
+    writeError.textContent = '';
+  }
+  writeInput.addEventListener('input', clearWriteError);
   writeButton.addEventListener('click', () => {
     const text = writeInput.value;
+    const length = new TextEncoder().encode(text).length;
+    if (length > SECTOR_BYTES) {
+      writeInput.setAttribute('aria-invalid', 'true');
+      writeError.textContent = `This text uses ${length} UTF-8 bytes. A sector holds ${SECTOR_BYTES}. The previous sector contents are still on disk.`;
+      return;
+    }
+    clearWriteError();
     ctx.state.volume.writeText(ctx.state.selectedSector, text);
     ctx.record(`Wrote sector ${ctx.state.selectedSector}: "${text.slice(0, 48)}"`);
   });
@@ -69,6 +82,7 @@ export function mountDiskPanel(ctx: LabContext): { root: HTMLElement; refresh: (
       h('div', { class: 'field field-wide' }, [writeLabel, writeInput]),
       writeButton,
     ]),
+    writeError,
   );
 
   // ── Read-out ───────────────────────────────────────────────────────────
@@ -156,15 +170,17 @@ export function mountDiskPanel(ctx: LabContext): { root: HTMLElement; refresh: (
 
     const read = reads[selectedSector];
     const history = volume.history(selectedSector);
-    writeLabel.textContent = `Text to write into sector ${selectedSector} (padded to ${SECTOR_BYTES} bytes)`;
+    writeLabel.textContent = `Text to write into sector ${selectedSector} (up to ${SECTOR_BYTES} UTF-8 bytes, padded with spaces)`;
     if (document.activeElement !== writeInput) {
-      writeInput.value = history.length ? history[history.length - 1].label : '';
+      const storedText = history.length ? history[history.length - 1].label : '';
+      if (writeInput.value !== storedText) clearWriteError();
+      writeInput.value = storedText;
     }
 
     replace(readoutHost, [readout(volume, read)]);
 
     replace(textHost, [
-      h('h4', { text: `Sector ${selectedSector}, decrypted — first 128 bytes` }),
+      h('h4', { text: `Sector ${selectedSector}, decrypted — first 128 bytes (dots mark bytes outside printable ASCII)` }),
       h('p', { class: 'textline', text: sectorToDisplay(read.plaintext, 128) }),
       h('p', {
         class: 'hexline',
