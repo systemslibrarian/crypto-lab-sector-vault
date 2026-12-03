@@ -29,6 +29,7 @@ import { mulAlpha } from './gf128.js';
 import { sequenceNumberToBlock, xorBytes } from './bytes.js';
 
 export const XTS_BLOCK_BYTES = 16;
+export const XTS_MAX_DATA_UNIT_BYTES = (2 ** 20) * XTS_BLOCK_BYTES;
 
 /** Input-validation failures; none authenticates a stored ciphertext. */
 export const XTS_FAILURE_CODES = ['MALFORMED_SECTOR', 'KEY_LENGTH_INVALID', 'KEY_COMPONENTS_EQUAL'] as const;
@@ -135,10 +136,10 @@ export function createXtsCipher(key: XtsKeyPair): XtsCipher {
   };
 
   function assertDataUnit(data: Uint8Array): void {
-    if (data.length < XTS_BLOCK_BYTES) {
+    if (data.length < XTS_BLOCK_BYTES || data.length > XTS_MAX_DATA_UNIT_BYTES) {
       throw new XtsError(
         'MALFORMED_SECTOR',
-        `a data unit must be at least ${XTS_BLOCK_BYTES} bytes; got ${data.length}`,
+        `a data unit must be between ${XTS_BLOCK_BYTES} and ${XTS_MAX_DATA_UNIT_BYTES} bytes; got ${data.length}`,
       );
     }
   }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createXtsCipher, XtsError, XTS_BLOCK_BYTES, XTS_FAILURE_CODES } from './xts.js';
+import { createXtsCipher, XtsError, XTS_BLOCK_BYTES, XTS_FAILURE_CODES, XTS_MAX_DATA_UNIT_BYTES } from './xts.js';
 import { fromHex, toHex } from './bytes.js';
 import { mulAlphaPow } from './gf128.js';
 
@@ -221,6 +221,18 @@ describe('what XTS can and cannot refuse', () => {
         expect((error as XtsError).code).toBe('MALFORMED_SECTOR');
       }
     }
+  });
+
+  it('refuses data units above the SP 800-38E limit in both directions', () => {
+    const cipher = createXtsCipher(key);
+    expect(XTS_MAX_DATA_UNIT_BYTES).toBe(16_777_216);
+    const tooLong = new Uint8Array(XTS_MAX_DATA_UNIT_BYTES + 1);
+    expect(() => cipher.encryptSector(0n, tooLong)).toThrow(
+      expect.objectContaining({ code: 'MALFORMED_SECTOR' }),
+    );
+    expect(() => cipher.decryptSector(0n, tooLong)).toThrow(
+      expect.objectContaining({ code: 'MALFORMED_SECTOR' }),
+    );
   });
 
   it('raises KEY_LENGTH_INVALID for wrong or mismatched key sizes', () => {

@@ -597,11 +597,14 @@ test.describe('the document itself is well formed', () => {
 });
 
 test('a write measures UTF-8 bytes and keeps the last valid sector after an oversized input', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
   await boot(page);
   const input = page.locator('#write-text');
   const write = page.getByRole('button', { name: 'Write sector' });
   await input.fill('é'.repeat(256));
   await write.click();
+  await expect(page.locator('#log-host li').first()).toContainText('é'.repeat(48));
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   const before = await page.locator('#act-disk .hexline').allTextContents();
   const log = await page.locator('#log-host').innerText();
   await input.fill('é'.repeat(257));

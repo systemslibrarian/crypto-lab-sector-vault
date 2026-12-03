@@ -12,7 +12,7 @@ import {
 import { fromHex, toHex } from './bytes.js';
 
 /**
- * NIST SP 800-38D / "The Galois-Counter Mode of Operation" test cases, run
+ * McGrew and Viega’s GCM submission, Appendix B numbered test cases, run
  * against the browser's own AES-GCM. The comparison panel's BAD_TAG results are
  * only worth something if the AEAD underneath is really AES-GCM, so pin it.
  */
@@ -27,7 +27,7 @@ const GCM_KATS = [
     tag: 'ab6e47d42cec13bdf53a67b21257bddf',
   },
   {
-    name: 'test case 3 (AES-128, 60-byte plaintext)',
+    name: 'test case 3 (AES-128, 64-byte plaintext)',
     key: 'feffe9928665731c6d6a8f9467308308',
     nonce: 'cafebabefacedbaddecaf888',
     aad: '',

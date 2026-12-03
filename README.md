@@ -19,8 +19,7 @@ links its primary sources and explains its validation limits in the page.
 
 ## What It Is
 
-**The primitives.** XTS-AES exactly as NIST SP 800-38E and IEEE Std 1619-2007
-define it: two independent keys, K1 for the data and K2 for the tweak;
+**The primitives.** The lab implements the XTS-AES construction described in NIST SP 800-38E and IEEE Std 1619-2007: two independent keys, K1 for the data and K2 for the tweak;
 `T_j = AES-K2(data unit sequence number) ⊗ α^j` in GF(2¹²⁸) modulo
 `x¹²⁸ + x⁷ + x² + x + 1`; the XEX sandwich `C = AES-K1(P ⊕ T_j) ⊕ T_j`; and
 ciphertext stealing for a data unit that is not a whole number of blocks. The
@@ -47,7 +46,8 @@ inside that sector for a nonce, tag, or version number. XTS expands data by zero
 bytes and provides confidentiality only, not authentication of the data or its
 source. NIST's [September 2026 initial draft of SP 800-38E Rev. 1](https://csrc.nist.gov/pubs/sp/800/38/e/r1/ipd)
 clarifies that fixed-size XTS data units need not coincide exactly with physical
-or logical blocks. The revision is still a draft; 512 bytes is this demo's choice.
+or logical blocks. This demo uses fixed 512-byte units. Its reusable helper
+accepts units from 16 bytes up to the SP 800-38E limit of 2²⁰ AES blocks (16 MiB).
 
 **The security model.** The adversary can read and write the stored ciphertext
 and cannot read the keys. That is the model for a stolen laptop, a snapshotted
@@ -214,9 +214,10 @@ The a11y and claims suites need a browser once:
   the same lesson in the streaming domain. Per-segment AEAD authenticates every
   frame perfectly while ordering, truncation and replay stay broken, until a
   chain state binds each segment to the ones before it. One-shot AEAD
-  authenticates *content*; binding position, order or version is a separate job,
-  and it always costs storage. Sector Vault is the storage-domain half of that
-  pair, where the metadata room does not exist at all.
+  authenticates ciphertext alongside any required associated data. A position
+  already known to the reader needs no field in the stored record. This lab
+  stores a nonce and tag, and the versioned record adds a version field.
+  A trusted current version provides separate freshness evidence.
 - **[AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)** —
   ECB, CBC, CTR and GCM side by side, for what a mode of operation is before XTS
   specialises one for disks.
@@ -235,7 +236,7 @@ known-answer tests against published vectors**, covering 16 vectors in total:
 |---|---|---|
 | IEEE Std 1619-2007 Annex B / NIST SP 800-38E | `src/crypto/xts.test.ts` | Vectors 2, 3 and 15–18 in full — including all four ciphertext-stealing lengths — plus vectors 4 (XTS-AES-128, 512 bytes) and 10 (XTS-AES-256, 512 bytes) by their published 32-byte prefix. Legacy vector 1 has identical zero-key halves and is now a rejection test for the public constructor. |
 | FIPS-197 (2001) Appendix C | `src/crypto/aes-block.test.ts` | AES-128, AES-192 and AES-256 single-block encryption and decryption, so the borrowed primitive is checked before any mode vector is trusted |
-| NIST SP 800-38D | `src/crypto/gcm.test.ts` | GCM test cases 2, 3, 4 and 14, so act 5's BAD_TAG results come from something demonstrably AES-GCM |
+| [McGrew and Viega GCM submission, Appendix B](https://csrc.nist.rip/groups/ST/toolkit/BCM/documents/proposedmodes/gcm/gcm-spec.pdf) | `src/crypto/gcm.test.ts` | Cases 2, 3 (64-byte plaintext), 4 and 14 check the browser's AES-GCM. NIST SP 800-38D specifies the mode. |
 
 **Standards reviewed 15 November 2026:** the AES block vectors are those of
 [FIPS 197 (2001) Appendix C](https://csrc.nist.gov/pubs/fips/197/final), C.1–C.3;

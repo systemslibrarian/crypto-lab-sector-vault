@@ -67,7 +67,7 @@ export function mountComparisonPanel(): { root: HTMLElement; refresh: () => void
     h('h3', { text: 'Why XTS omits all of it' }),
     h('p', { class: 'lede' }, [
       'NIST SP 800-38E scopes XTS-AES to storage confidentiality without data expansion; it does not authenticate data or its source. This lab chooses a 512-byte sector as its data unit, with no spare bytes in that sector for a nonce or tag. The September 2026 initial draft of Rev. 1 clarifies that XTS data units need not coincide exactly with physical or logical blocks. ',
-      'The mode was written to expand data by zero bytes, and everything in the table above costs bytes.',
+      'In this record format, GCM stores a 12-byte nonce and a 16-byte tag. The versioned record adds an 8-byte version. The sector position is known to the reader and goes into associated data without a stored field.',
     ]),
     h('p', { class: 'lede' }, [
       'That is a design choice with a cost, not an oversight, and it is not true that nobody does the other thing. ',
@@ -80,7 +80,7 @@ export function mountComparisonPanel(): { root: HTMLElement; refresh: () => void
       h('summary', { text: 'The same lesson in the streaming domain' }),
       h('p', {}, [
         'Stream Ward makes the neighbouring point about a file split into segments: per-segment AEAD authenticates every frame perfectly while ordering, truncation and replay stay broken, until a chain state binds each segment to the ones before it. ',
-        'One-shot AEAD authenticates content. Binding position, order or version is a separate job, and it always costs storage. ',
+        'Associated data can bind position, order or version. When the reader already has the value, the record needs no extra field for it. Freshness additionally needs trusted current state. ',
         h('a', { href: 'https://systemslibrarian.github.io/crypto-lab-stream-ward/', target: '_blank', rel: 'noopener' }, [
           'Stream Ward',
         ]),

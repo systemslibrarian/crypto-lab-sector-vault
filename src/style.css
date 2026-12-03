@@ -795,6 +795,7 @@ table.matrix tbody th {
   font-size: 0.78rem;
 }
 .log li {
+  overflow-wrap: anywhere;
   border-left: 2px solid var(--border);
   padding: 0.15rem 0 0.15rem 0.6rem;
   margin-bottom: 0.25rem;
