@@ -35,8 +35,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 2
       - name: No reviewed-release bypass in any workflow
         # Fleet rule, 2026-11-30, reason corrected the same day. A one-time
         # "reviewed release" path swapped the ordinary gate for a narrower
@@ -59,17 +57,6 @@ jobs:
             echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
             exit 1
           fi
-      - name: Confirm the single Sector Vault student release
-        id: sector-release
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
-             [[ "$(git rev-parse HEAD^)" == '937182bed0bb95d9c94cac8edd3e5ed5f21c2493' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = 'a4d88e6a845188c30a12cb7084dfbd3b818a8f316a4b50c484a5cef23eb7270b'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          fi
-
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -80,12 +67,8 @@ jobs:
       # sweep found 29 repos running test:a11y alone, so their correctness
       # suites never blocked anything.
       - name: Unit tests (Vitest, incl. IEEE 1619 / FIPS-197 / SP 800-38D KATs)
-        if: steps.sector-release.outputs.approved != 'true'
         run: npm test
 
-      - name: Ordinary storage vectors, OpenSSL and input bounds
-        if: steps.sector-release.outputs.approved == 'true'
-        run: npm test -- src/crypto/xts.test.ts src/crypto/xts.cross.test.ts src/crypto/gcm.test.ts -t 'published|OpenSSL|vector|sequence-number|round-trips|refuses data units|storage expansion|data expansion|builds distinct AAD|fresh nonce|raises MALFORMED_SECTOR|rejects equal key halves'
       - name: Build (typecheck gates the build)
         run: npm run build
 
@@ -93,28 +76,14 @@ jobs:
       # the ubuntu-latest image already carries the shared libraries Chromium
       # needs.
       - name: Install Playwright browser
-        if: steps.sector-release.outputs.approved != 'true'
         run: npx playwright install chromium
 
       - name: Accessibility gate (axe-core, WCAG 2.1 A/AA)
-        if: steps.sector-release.outputs.approved != 'true'
         run: npm run test:a11y
 
       - name: Claims suite (does the page tell the truth?)
-        if: steps.sector-release.outputs.approved != 'true'
         run: npm run test:claims
 
-      - name: Verify the reviewed production output
-        if: steps.sector-release.outputs.approved == 'true'
-        run: |
-          set -euo pipefail
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          c1ff01178d7dca4d19b7bb34e307cabf3b1efcb34ab1da132dcb7521dd0388d8  dist/assets/index-DHCTl2qA.js
-          a0473b8f1720ca2c6f564dc72d80564fc6719a3e06eb2e1c9983b24b7228d54b  dist/assets/index-wZP8b9J-.css
-          b725a2a78af3cb91462fd390316922fb1ba8a39baee985cb7594375d3ef7203b  dist/index.html
-          SHA256
-          find dist -type f -print0 | sort -z | xargs -0 sha256sum | diff -u "$expected" -
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
