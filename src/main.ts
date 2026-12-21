@@ -65,4 +65,8 @@ app.append(
   ]),
 );
 
+const reading = document.getElementById('further-reading');
+const footer = document.querySelector('#app footer.scripture-footer');
+if (reading && footer) reading.after(footer);
+
 ctx.refresh();
