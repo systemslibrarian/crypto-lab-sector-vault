@@ -350,3 +350,15 @@ The public [IEEE 1619.2-2025 record](https://standards.ieee.org/ieee/1619.2/1194
 Validation uses an independent OpenSSL/BigInt transcription and six published
 third-party self-generated regression vectors, not official IEEE vectors.
 See [construction, source fingerprints, key ordering and test evidence](docs/eme2-validation.md).
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **XTS-AES storage mode.** Morris Dworkin. Recommendation for Block Cipher Modes of Operation: The XTS-AES Mode for Confidentiality on Storage Devices. NIST SP 800-38E, 2010. [doi:10.6028/NIST.SP.800-38E](https://doi.org/10.6028/NIST.SP.800-38E). The original final NIST profile for the XTS-AES storage mode shown in the lab.
+- **AES primitive.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The updated AES standard defining the underlying block cipher.
+- **GCM authenticated encryption.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The GCM specification for the encrypted record layer.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

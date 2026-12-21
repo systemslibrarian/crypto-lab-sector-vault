@@ -1,0 +1,79 @@
+{
+  "checkedUtc": "2026-12-21T13:04:54.509576+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.6028/NIST.SP.800-38E",
+      "crossrefDoi": "10.6028/nist.sp.800-38e",
+      "title": "Recommendation for Block Cipher Modes of Operation: The XTS-AES Mode for Confidentiality on Storage Devices",
+      "crossrefTitle": [
+        "Recommendation for block cipher modes of operation :"
+      ],
+      "authors": [
+        "Morris Dworkin"
+      ],
+      "crossrefAuthors": [
+        {
+          "given": "M J",
+          "family": "Dworkin",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "year": 2010,
+      "publisher": "National Institute of Standards and Technology",
+      "venue": "NIST SP 800-38E",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/38/e/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-38E",
+      "catalogId": "CL11466",
+      "catalogRowAtCheck": 35032,
+      "citation": "Morris Dworkin. Recommendation for Block Cipher Modes of Operation: The XTS-AES Mode for Confidentiality on Storage Devices. NIST SP 800-38E, 2010.",
+      "editionNote": "Original 2010 final publication; distinct from the 2026 initial public draft of Revision 1. Full title and author spelling normalized from the NIST landing page; raw Crossref metadata retained."
+    },
+    {
+      "catalogId": "CL11485",
+      "catalogRowAtCheck": 35051,
+      "doi": "10.6028/NIST.FIPS.197-upd1",
+      "crossrefDoi": "10.6028/nist.fips.197-upd1",
+      "title": "Advanced Encryption Standard (AES)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2023",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/197/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.197-upd1",
+      "note": "Catalog year is 2001; the DOI and official source identify the 2023 update. The catalog was not edited."
+    },
+    {
+      "catalogId": "CL11469",
+      "catalogRowAtCheck": 35035,
+      "doi": "10.6028/NIST.SP.800-38D",
+      "crossrefDoi": "10.6028/nist.sp.800-38d",
+      "title": [
+        "Recommendation for block cipher modes of operation :"
+      ],
+      "subtitle": [
+        "GaloisCounter Mode (GCM) and GMAC"
+      ],
+      "authors": [
+        "M J Dworkin"
+      ],
+      "editors": [],
+      "year": 2007,
+      "publisher": "National Institute of Standards and Technology",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-38D",
+      "note": "Crossref splits title/subtitle and omits the slash in GaloisCounter; the visible title follows the official NIST publication title."
+    }
+  ]
+}

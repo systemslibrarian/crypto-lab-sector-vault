@@ -1,0 +1,26 @@
+[
+  {
+    "citation": "Morris Dworkin. Recommendation for Block Cipher Modes of Operation: The XTS-AES Mode for Confidentiality on Storage Devices. NIST SP 800-38E, 2010.",
+    "doi": "10.6028/NIST.SP.800-38E",
+    "catalogId": "CL11466",
+    "checkedUtc": "2026-12-21",
+    "label": "XTS-AES storage mode",
+    "note": "The original final NIST profile for the XTS-AES storage mode shown in the lab."
+  },
+  {
+    "label": "AES primitive",
+    "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023.",
+    "doi": "10.6028/NIST.FIPS.197-upd1",
+    "catalogId": "CL11485",
+    "checkedUtc": "2026-12-21",
+    "note": "The updated AES standard defining the underlying block cipher."
+  },
+  {
+    "label": "GCM authenticated encryption",
+    "citation": "Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
+    "doi": "10.6028/NIST.SP.800-38D",
+    "catalogId": "CL11469",
+    "checkedUtc": "2026-12-21",
+    "note": "The GCM specification for the encrypted record layer."
+  }
+]
