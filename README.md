@@ -358,6 +358,7 @@ See [construction, source fingerprints, key ordering and test evidence](docs/eme
 - **XTS-AES storage mode.** Morris Dworkin. Recommendation for Block Cipher Modes of Operation: The XTS-AES Mode for Confidentiality on Storage Devices. NIST SP 800-38E, 2010. [doi:10.6028/NIST.SP.800-38E](https://doi.org/10.6028/NIST.SP.800-38E). The original final NIST profile for the XTS-AES storage mode shown in the lab.
 - **AES primitive.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The updated AES standard defining the underlying block cipher.
 - **GCM authenticated encryption.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The GCM specification for the encrypted record layer.
+- **Original XEX tweakable-block construction.** Phillip Rogaway. Efficient Instantiations of Tweakable Blockciphers and Refinements to Modes OCB and PMAC. Advances in Cryptology — ASIACRYPT 2004, LNCS 3329, pp. 16–31, 2004. [doi:10.1007/978-3-540-30539-2_2](https://doi.org/10.1007/978-3-540-30539-2_2). Rogaway’s original XE/XEX constructions explain the tweakable-block foundation behind XTS. Read this for the XEX layer and SP 800-38E for the separate storage-mode profile; the paper does not specify the lab’s EME2 comparison.
 
 <!-- END GENERATED FURTHER READING -->
 

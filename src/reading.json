@@ -22,5 +22,13 @@
     "catalogId": "CL11469",
     "checkedUtc": "2026-12-21",
     "note": "The GCM specification for the encrypted record layer."
+  },
+  {
+    "label": "Original XEX tweakable-block construction",
+    "citation": "Phillip Rogaway. Efficient Instantiations of Tweakable Blockciphers and Refinements to Modes OCB and PMAC. Advances in Cryptology — ASIACRYPT 2004, LNCS 3329, pp. 16–31, 2004.",
+    "doi": "10.1007/978-3-540-30539-2_2",
+    "catalogId": "CL15871",
+    "checkedUtc": "2026-12-22",
+    "note": "Rogaway’s original XE/XEX constructions explain the tweakable-block foundation behind XTS. Read this for the XEX layer and SP 800-38E for the separate storage-mode profile; the paper does not specify the lab’s EME2 comparison."
   }
 ]

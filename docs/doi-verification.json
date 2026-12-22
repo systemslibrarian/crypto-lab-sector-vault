@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T13:04:54.509576+00:00",
+  "checkedUtc": "2026-12-22T01:30:20.490017+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -74,6 +74,63 @@
       "officialSource": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-38D",
       "note": "Crossref splits title/subtitle and omits the slash in GaloisCounter; the visible title follows the official NIST publication title."
+    },
+    {
+      "doi": "10.1007/978-3-540-30539-2_2",
+      "crossrefDoi": "10.1007/978-3-540-30539-2_2",
+      "title": "Efficient Instantiations of Tweakable Blockciphers and Refinements to Modes OCB and PMAC",
+      "authors": [
+        "Phillip Rogaway"
+      ],
+      "editors": [],
+      "year": 2004,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Phillip Rogaway. Efficient Instantiations of Tweakable Blockciphers and Refinements to Modes OCB and PMAC. Advances in Cryptology — ASIACRYPT 2004, LNCS 3329, pp. 16–31, 2004.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/978-3-540-30539-2_2",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-540-30539-2_2",
+      "catalogId": "CL15871",
+      "checkedUtc": "2026-12-22T01:30:20.489993+00:00",
+      "catalogRowAtCheck": 40803,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T01:30:20.490015+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.6028/NIST.SP.800-38E",
+        "catalogId": "CL11466",
+        "catalogRowAtCheck": 35032,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The original final NIST profile for the XTS-AES storage mode shown in the lab."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.197-upd1",
+        "catalogId": "CL11485",
+        "catalogRowAtCheck": 35051,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The updated AES standard defining the underlying block cipher."
+      },
+      {
+        "doi": "10.6028/NIST.SP.800-38D",
+        "catalogId": "CL11469",
+        "catalogRowAtCheck": 35035,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "The GCM specification for the encrypted record layer."
+      },
+      {
+        "doi": "10.1007/978-3-540-30539-2_2",
+        "catalogId": "CL15871",
+        "catalogRowAtCheck": 40803,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Rogaway’s original XE/XEX constructions explain the tweakable-block foundation behind XTS. Read this for the XEX layer and SP 800-38E for the separate storage-mode profile; the paper does not specify the lab’s EME2 comparison."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four current Master Catalog work selection, preferring original construction publications and authoritative specifications for actual components. Published editions and unresolved catalog edition discrepancies disclosed; bibliography-only changes do not confer scientific review credit."
 }
