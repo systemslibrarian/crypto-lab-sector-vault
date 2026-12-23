@@ -92,6 +92,73 @@
       "checkedUtc": "2026-12-22T01:30:20.489993+00:00",
       "catalogRowAtCheck": 40803,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.1007/978-3-030-38471-5_5",
+      "title": "Plaintext Recovery Attacks Against XTS Beyond Collisions",
+      "authors": [
+        "Takanori Isobe",
+        "Kazuhiko Minematsu"
+      ],
+      "year": 2020,
+      "venue": "Selected Areas in Cryptography — SAC 2019 (Lecture Notes in Computer Science), pp. 103–123",
+      "publisher": "Springer",
+      "catalogId": "EP2019-0825",
+      "citation": "Takanori Isobe and Kazuhiko Minematsu. Plaintext Recovery Attacks Against XTS Beyond Collisions. Selected Areas in Cryptography — SAC 2019, Springer LNCS, pp. 103–123, 2020.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-38471-5_5",
+      "note": "Catalog year 2019 is the conference year; OpenAlex gives the proceedings publication date 2020-01-10. Title and first author match the catalog row. OpenAlex carries no abstract for this DOI, so the note stays within what the title states."
+    },
+    {
+      "doi": "10.1109/SP.2011.38",
+      "title": "Memoir: Practical State Continuity for Protected Modules",
+      "authors": [
+        "Bryan Parno",
+        "Jacob R. Lorch",
+        "John R. Douceur",
+        "James Mickens",
+        "Jonathan M. McCune"
+      ],
+      "year": 2011,
+      "venue": "2011 IEEE Symposium on Security and Privacy, pp. 379–394",
+      "publisher": "IEEE",
+      "catalogId": "TP041",
+      "citation": "Bryan Parno, Jacob R. Lorch, John R. Douceur, James Mickens and Jonathan M. McCune. Memoir: Practical State Continuity for Protected Modules. IEEE Symposium on Security and Privacy, pp. 379–394, 2011.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2011.38",
+      "note": "Title, year and first author match the catalog row; the note follows the OpenAlex abstract (rollback to a correct but stale version; request-history summary in protected NVRAM)."
+    },
+    {
+      "doi": "10.1007/978-3-319-99828-2_6",
+      "title": "Practical Cryptographic Data Integrity Protection with Full Disk Encryption",
+      "authors": [
+        "Milan Brož",
+        "Mikuláš Patočka",
+        "Vashek Matyáš"
+      ],
+      "year": 2018,
+      "venue": "IFIP SEC 2018, IFIP Advances in Information and Communication Technology 529, pp. 79–93",
+      "publisher": "Springer",
+      "catalogId": "ARX-1807.00309v1",
+      "citation": "Milan Brož, Mikuláš Patočka and Vashek Matyáš. Practical Cryptographic Data Integrity Protection with Full Disk Encryption. IFIP SEC 2018, IFIP AICT 529, pp. 79–93, Springer, 2018.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-99828-2_6",
+      "note": "The catalog row is the arXiv extended version (10.48550/arxiv.1807.00309, title ending 'Extended Version', 2018, first author Milan Broz); its OpenAlex abstract states it extends the article in the IFIP SEC 2018 proceedings, so the published DOI is cited. The note follows that abstract."
+    },
+    {
+      "doi": "10.1007/978-3-540-30556-9_25",
+      "title": "EME*: Extending EME to Handle Arbitrary-Length Messages with Associated Data",
+      "authors": [
+        "Shai Halevi"
+      ],
+      "year": 2004,
+      "venue": "Progress in Cryptology — INDOCRYPT 2004 (Lecture Notes in Computer Science), pp. 315–327",
+      "publisher": "Springer",
+      "catalogId": "CL320",
+      "citation": "Shai Halevi. EME*: Extending EME to Handle Arbitrary-Length Messages with Associated Data. Progress in Cryptology — INDOCRYPT 2004, Springer LNCS, pp. 315–327, 2004.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-30556-9_25",
+      "note": "Title, year and first author match the catalog row. OpenAlex carries no abstract for this DOI; the note relies on the title and on the lab's own statement that src/crypto/eme2.ts implements Halevi's EME* construction."
     }
   ],
   "catalogSelection": {
@@ -129,6 +196,30 @@
         "catalogReviewStatusAtCheck": "Not reviewed",
         "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
         "selectionReason": "Rogaway’s original XE/XEX constructions explain the tweakable-block foundation behind XTS. Read this for the XEX layer and SP 800-38E for the separate storage-mode profile; the paper does not specify the lab’s EME2 comparison."
+      },
+      {
+        "doi": "10.1007/978-3-030-38471-5_5",
+        "catalogId": "EP2019-0825",
+        "identityStatus": "DOI checked with OpenAlex on 2026-12-23; title, year and first author compared with the Master Catalog row (differences recorded in the matching record's note).",
+        "selectionReason": "Attack paper on the XTS mode itself, beyond the absence of integrity that the lab demonstrates."
+      },
+      {
+        "doi": "10.1109/SP.2011.38",
+        "catalogId": "TP041",
+        "identityStatus": "DOI checked with OpenAlex on 2026-12-23; title, year and first author compared with the Master Catalog row (differences recorded in the matching record's note).",
+        "selectionReason": "Rollback to a correct but stale state and a protected store against it: act 3's rollback and act 5's trusted version store."
+      },
+      {
+        "doi": "10.1007/978-3-319-99828-2_6",
+        "catalogId": "ARX-1807.00309v1",
+        "identityStatus": "DOI checked with OpenAlex on 2026-12-23; title, year and first author compared with the Master Catalog row (differences recorded in the matching record's note).",
+        "selectionReason": "Per-sector integrity metadata under Linux full-disk encryption, the dm-integrity layer act 5 names."
+      },
+      {
+        "doi": "10.1007/978-3-540-30556-9_25",
+        "catalogId": "CL320",
+        "identityStatus": "DOI checked with OpenAlex on 2026-12-23; title, year and first author compared with the Master Catalog row (differences recorded in the matching record's note).",
+        "selectionReason": "Original publication of the EME* construction run by the lab's EME2 exhibit."
       }
     ]
   },

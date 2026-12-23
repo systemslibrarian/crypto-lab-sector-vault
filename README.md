@@ -208,25 +208,6 @@ npm run test:claims  # the claims suite: does the page tell the truth?
 The a11y and claims suites need a browser once:
 `npx playwright install chromium`.
 
-## Related Demos
-
-- **[Stream Ward](https://systemslibrarian.github.io/crypto-lab-stream-ward/)** —
-  the same lesson in the streaming domain. Per-segment AEAD authenticates every
-  frame perfectly while ordering, truncation and replay stay broken, until a
-  chain state binds each segment to the ones before it. One-shot AEAD
-  authenticates ciphertext alongside any required associated data. A position
-  already known to the reader needs no field in the stored record. This lab
-  stores a nonce and tag, and the versioned record adds a version field.
-  A trusted current version provides separate freshness evidence.
-- **[AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)** —
-  ECB, CBC, CTR and GCM side by side, for what a mode of operation is before XTS
-  specialises one for disks.
-- **[Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/)**
-  and **[Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/)** —
-  what happens when the GCM nonce in act 5's fix is derived instead of stored.
-- **[Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/)** —
-  the opposite failure: a mode that *does* report something, and reports too much.
-
 ## Build & Verify
 
 `npm test` runs **161 unit tests** across 15 files. **24 original tests are
@@ -355,11 +336,29 @@ See [construction, source fingerprints, key ordering and test evidence](docs/eme
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **XTS-AES storage mode.** Morris Dworkin. Recommendation for Block Cipher Modes of Operation: The XTS-AES Mode for Confidentiality on Storage Devices. NIST SP 800-38E, 2010. [doi:10.6028/NIST.SP.800-38E](https://doi.org/10.6028/NIST.SP.800-38E). The original final NIST profile for the XTS-AES storage mode shown in the lab.
-- **AES primitive.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The updated AES standard defining the underlying block cipher.
-- **GCM authenticated encryption.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The GCM specification for the encrypted record layer.
 - **Original XEX tweakable-block construction.** Phillip Rogaway. Efficient Instantiations of Tweakable Blockciphers and Refinements to Modes OCB and PMAC. Advances in Cryptology — ASIACRYPT 2004, LNCS 3329, pp. 16–31, 2004. [doi:10.1007/978-3-540-30539-2_2](https://doi.org/10.1007/978-3-540-30539-2_2). Rogaway’s original XE/XEX constructions explain the tweakable-block foundation behind XTS. Read this for the XEX layer and SP 800-38E for the separate storage-mode profile; the paper does not specify the lab’s EME2 comparison.
+- **Plaintext-recovery attacks on XTS.** Takanori Isobe and Kazuhiko Minematsu. Plaintext Recovery Attacks Against XTS Beyond Collisions. Selected Areas in Cryptography — SAC 2019, Springer LNCS, pp. 103–123, 2020. [doi:10.1007/978-3-030-38471-5_5](https://doi.org/10.1007/978-3-030-38471-5_5). Attacks on the XTS mode itself that recover plaintext, going beyond the collision-based attacks; this is the mode-level literature that the lab’s scope section says it does not cover, and the next step after the missing integrity check shown here.
+- **Rollback and state continuity.** Bryan Parno, Jacob R. Lorch, John R. Douceur, James Mickens and Jonathan M. McCune. Memoir: Practical State Continuity for Protected Modules. IEEE Symposium on Security and Privacy, pp. 379–394, 2011. [doi:10.1109/SP.2011.38](https://doi.org/10.1109/SP.2011.38). Explains why confidentiality and integrity are not enough when stored state can be rolled back to a correct but stale version, and resists rollback by keeping a summary of the request history in protected NVRAM: the rollback of act 3 and the trusted version store that act 5 says the fix depends on.
+- **Per-sector integrity under full-disk encryption.** Milan Brož, Mikuláš Patočka and Vashek Matyáš. Practical Cryptographic Data Integrity Protection with Full Disk Encryption. IFIP SEC 2018, IFIP AICT 529, pp. 79–93, Springer, 2018. [doi:10.1007/978-3-319-99828-2_6](https://doi.org/10.1007/978-3-319-99828-2_6). Starts from this lab’s point, that full-disk encryption gives confidentiality but generally no cryptographic integrity, and adds per-sector metadata fields in software to provide both; the implementation is in the Linux kernel from version 4.12, the dm-integrity layer act 5 names.
+- **GCM authenticated encryption.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The GCM specification for the encrypted record layer.
+- **Original EME* wide-block construction.** Shai Halevi. EME*: Extending EME to Handle Arbitrary-Length Messages with Associated Data. Progress in Cryptology — INDOCRYPT 2004, Springer LNCS, pp. 315–327, 2004. [doi:10.1007/978-3-540-30556-9_25](https://doi.org/10.1007/978-3-540-30556-9_25). The construction the lab’s EME2 exhibit runs beside XTS: EME extended to messages of arbitrary length with associated data. The exhibit shows that its wider spread of a ciphertext change still raises no error.
+- **AES primitive.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The updated AES standard defining the underlying block cipher.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Stream Ward](https://systemslibrarian.github.io/crypto-lab-stream-ward/)
+- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
+- [Nonce Collision](https://systemslibrarian.github.io/crypto-lab-nonce-collision/)
+- [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/)
+- [Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/)
+
+<!-- END GENERATED RELATED DEMOS -->

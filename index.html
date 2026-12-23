@@ -226,16 +226,34 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Original publications and implementation standards for the constructions used in this lab.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>XTS-AES storage mode.</strong> Morris Dworkin. Recommendation for Block Cipher Modes of Operation: The XTS-AES Mode for Confidentiality on Storage Devices. NIST SP 800-38E, 2010. <a href="https://doi.org/10.6028/NIST.SP.800-38E" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38E</a>. The original final NIST profile for the XTS-AES storage mode shown in the lab.</li>
-      <li role="listitem"><strong>AES primitive.</strong> National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023. <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.197-upd1</a>. The updated AES standard defining the underlying block cipher.</li>
-      <li role="listitem"><strong>GCM authenticated encryption.</strong> Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. The GCM specification for the encrypted record layer.</li>
-      <li role="listitem"><strong>Original XEX tweakable-block construction.</strong> Phillip Rogaway. Efficient Instantiations of Tweakable Blockciphers and Refinements to Modes OCB and PMAC. Advances in Cryptology — ASIACRYPT 2004, LNCS 3329, pp. 16–31, 2004. <a href="https://doi.org/10.1007/978-3-540-30539-2_2" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-30539-2_2</a>. Rogaway’s original XE/XEX constructions explain the tweakable-block foundation behind XTS. Read this for the XEX layer and SP 800-38E for the separate storage-mode profile; the paper does not specify the lab’s EME2 comparison.</li>
+      <li><strong>XTS-AES storage mode.</strong> Morris Dworkin. Recommendation for Block Cipher Modes of Operation: The XTS-AES Mode for Confidentiality on Storage Devices. NIST SP 800-38E, 2010. <a href="https://doi.org/10.6028/NIST.SP.800-38E" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38E</a>. The original final NIST profile for the XTS-AES storage mode shown in the lab.</li>
+      <li><strong>Original XEX tweakable-block construction.</strong> Phillip Rogaway. Efficient Instantiations of Tweakable Blockciphers and Refinements to Modes OCB and PMAC. Advances in Cryptology — ASIACRYPT 2004, LNCS 3329, pp. 16–31, 2004. <a href="https://doi.org/10.1007/978-3-540-30539-2_2" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-30539-2_2</a>. Rogaway’s original XE/XEX constructions explain the tweakable-block foundation behind XTS. Read this for the XEX layer and SP 800-38E for the separate storage-mode profile; the paper does not specify the lab’s EME2 comparison.</li>
+      <li><strong>Plaintext-recovery attacks on XTS.</strong> Takanori Isobe and Kazuhiko Minematsu. Plaintext Recovery Attacks Against XTS Beyond Collisions. Selected Areas in Cryptography — SAC 2019, Springer LNCS, pp. 103–123, 2020. <a href="https://doi.org/10.1007/978-3-030-38471-5_5" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-38471-5_5</a>. Attacks on the XTS mode itself that recover plaintext, going beyond the collision-based attacks; this is the mode-level literature that the lab’s scope section says it does not cover, and the next step after the missing integrity check shown here.</li>
+      <li><strong>Rollback and state continuity.</strong> Bryan Parno, Jacob R. Lorch, John R. Douceur, James Mickens and Jonathan M. McCune. Memoir: Practical State Continuity for Protected Modules. IEEE Symposium on Security and Privacy, pp. 379–394, 2011. <a href="https://doi.org/10.1109/SP.2011.38" target="_blank" rel="noopener noreferrer">doi:10.1109/SP.2011.38</a>. Explains why confidentiality and integrity are not enough when stored state can be rolled back to a correct but stale version, and resists rollback by keeping a summary of the request history in protected NVRAM: the rollback of act 3 and the trusted version store that act 5 says the fix depends on.</li>
+      <li><strong>Per-sector integrity under full-disk encryption.</strong> Milan Brož, Mikuláš Patočka and Vashek Matyáš. Practical Cryptographic Data Integrity Protection with Full Disk Encryption. IFIP SEC 2018, IFIP AICT 529, pp. 79–93, Springer, 2018. <a href="https://doi.org/10.1007/978-3-319-99828-2_6" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-99828-2_6</a>. Starts from this lab’s point, that full-disk encryption gives confidentiality but generally no cryptographic integrity, and adds per-sector metadata fields in software to provide both; the implementation is in the Linux kernel from version 4.12, the dm-integrity layer act 5 names.</li>
+      <li><strong>GCM authenticated encryption.</strong> Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. The GCM specification for the encrypted record layer.</li>
+      <li><strong>Original EME* wide-block construction.</strong> Shai Halevi. EME*: Extending EME to Handle Arbitrary-Length Messages with Associated Data. Progress in Cryptology — INDOCRYPT 2004, Springer LNCS, pp. 315–327, 2004. <a href="https://doi.org/10.1007/978-3-540-30556-9_25" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-30556-9_25</a>. The construction the lab’s EME2 exhibit runs beside XTS: EME extended to messages of arbitrary length with associated data. The exhibit shows that its wider spread of a ciphertext change still raises no error.</li>
+      <li><strong>AES primitive.</strong> National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023. <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.197-upd1</a>. The updated AES standard defining the underlying block cipher.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-stream-ward/">Stream Ward</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">AES Modes</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-nonce-collision/">Nonce Collision</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/">Nonce Guard</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-padding-oracle/">Padding Oracle</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <script type="module" src="/src/main.ts"></script>
   </body>
