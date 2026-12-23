@@ -201,7 +201,7 @@
         "doi": "10.1007/978-3-030-38471-5_5",
         "catalogId": "EP2019-0825",
         "identityStatus": "DOI checked with OpenAlex on 2026-12-23; title, year and first author compared with the Master Catalog row (differences recorded in the matching record's note).",
-        "selectionReason": "Attack paper on the XTS mode itself, beyond the absence of integrity that the lab demonstrates."
+        "selectionReason": "Attack paper on the XTS mode itself, the literature the lab's scope section says it does not evaluate; a separate subject from the absence of integrity that the lab demonstrates."
       },
       {
         "doi": "10.1109/SP.2011.38",
@@ -213,7 +213,7 @@
         "doi": "10.1007/978-3-319-99828-2_6",
         "catalogId": "ARX-1807.00309v1",
         "identityStatus": "DOI checked with OpenAlex on 2026-12-23; title, year and first author compared with the Master Catalog row (differences recorded in the matching record's note).",
-        "selectionReason": "Per-sector integrity metadata under Linux full-disk encryption, the dm-integrity layer act 5 names."
+        "selectionReason": "Per-sector integrity metadata under Linux full-disk encryption: the per-sector metadata space that act 5 says the lab's in-place sectors lack."
       },
       {
         "doi": "10.1007/978-3-540-30556-9_25",

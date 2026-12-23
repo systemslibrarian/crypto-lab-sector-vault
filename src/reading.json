@@ -21,7 +21,7 @@
     "doi": "10.1007/978-3-030-38471-5_5",
     "catalogId": "EP2019-0825",
     "checkedUtc": "2026-12-23",
-    "note": "Attacks on the XTS mode itself that recover plaintext, going beyond the collision-based attacks; this is the mode-level literature that the lab’s scope section says it does not cover, and the next step after the missing integrity check shown here."
+    "note": "Attacks on the XTS mode itself that recover plaintext, going beyond collision-based attacks: the literature on XTS itself that the lab’s scope section says it does not evaluate, a separate subject from the missing integrity check shown here."
   },
   {
     "label": "Rollback and state continuity",
@@ -37,7 +37,7 @@
     "doi": "10.1007/978-3-319-99828-2_6",
     "catalogId": "ARX-1807.00309v1",
     "checkedUtc": "2026-12-23",
-    "note": "Starts from this lab’s point, that full-disk encryption gives confidentiality but generally no cryptographic integrity, and adds per-sector metadata fields in software to provide both; the implementation is in the Linux kernel from version 4.12, the dm-integrity layer act 5 names."
+    "note": "Starts from this lab’s point, that full-disk encryption gives confidentiality but generally no cryptographic integrity, and adds per-sector metadata fields in software to provide both, the per-sector metadata space that act 5 says this lab’s in-place sectors lack; the implementation has been in the Linux kernel since version 4.12."
   },
   {
     "label": "GCM authenticated encryption",
