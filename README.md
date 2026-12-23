@@ -302,12 +302,6 @@ the slowest thing here, and it is slow only in the sense that it awaits nine
 real WebCrypto operations before painting — which is why the gate waits on its
 table rather than on a timer.
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Wide-block comparison
 
 The separate [runnable EME2 exhibit](https://systemslibrarian.github.io/crypto-lab-sector-vault/#wideblock-research)
@@ -362,3 +356,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [Padding Oracle](https://systemslibrarian.github.io/crypto-lab-padding-oracle/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

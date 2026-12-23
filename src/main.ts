@@ -55,18 +55,56 @@ const main = h('main', {}, [
   scopeCard(),
 ]);
 
-app.append(
-  heroBlock(),
-  main,
-  h('footer', { class: 'scripture-footer' }, [
-    h('p', {
-      text: 'So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31',
-    }),
+// The exhibit strip: a jump menu to every exhibit, in page order. The numbers
+// are aria-hidden, so each link is named by the exhibit's own title.
+const exhibits: [id: string, title: string][] = [
+  ['act-disk', 'The disk'],
+  ['act-flip', 'Flip one bit'],
+  ['act-relocate', 'Move it, or put it back'],
+  ['act-watermark', 'Watermarking'],
+  ['act-compare', 'What integrity would actually buy you'],
+  ['wideblock-research', 'EME2 wide-block comparison'],
+];
+const stripLinks = exhibits.map(([id, title], index) =>
+  h('a', { class: 'exhibit-strip-item', href: `#${id}` }, [
+    h('span', { class: 'exhibit-strip-num', 'aria-hidden': 'true', text: String(index + 1).padStart(2, '0') }),
+    ` ${title}`,
   ]),
 );
+const strip = h('nav', { class: 'exhibit-strip', 'aria-label': 'Exhibits' }, [
+  h('ol', { role: 'list' }, stripLinks.map((link) => h('li', {}, [link]))),
+]);
 
-const reading = document.getElementById('further-reading');
-const footer = document.querySelector('#app footer.scripture-footer');
-if (reading && footer) reading.after(footer);
+// index.html already holds the end of the page inside #app: Further reading,
+// Related demos and the scripture footer. The hero, the strip and <main> go
+// in front of them, so all of it shares #app's column.
+app.prepend(heroBlock(), strip, main);
+
+// The strip underlines the exhibit being read: the last one whose top has
+// passed just under the sticky top bar (each exhibit's scroll-margin-top).
+function trackExhibitStrip(): void {
+  const targets = exhibits.map(([id]) => document.getElementById(id));
+  let frame = 0;
+  const update = (): void => {
+    frame = 0;
+    let current = -1;
+    targets.forEach((target, index) => {
+      if (target && target.getBoundingClientRect().top <= 96) current = index;
+    });
+    stripLinks.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    },
+    { passive: true },
+  );
+  update();
+}
+trackExhibitStrip();
 
 ctx.refresh();
