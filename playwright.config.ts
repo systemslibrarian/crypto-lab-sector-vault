@@ -29,6 +29,7 @@ export default defineConfig({
   projects: [
     { name: 'a11y', testMatch: /a11y\.spec\.ts/, use: { ...devices['Desktop Chrome'], colorScheme: 'dark' } },
     { name: 'claims', testMatch: /claims\.spec\.ts/, use: { ...devices['Desktop Chrome'], colorScheme: 'dark' } },
+    { name: 'challenge', testMatch: /challenge\.spec\.ts/, use: { ...devices['Desktop Chrome'], colorScheme: 'dark' } },
   ],
   webServer: {
     // Build before serving. `vite preview` only serves whatever is already in

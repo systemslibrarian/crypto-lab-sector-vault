@@ -1,0 +1,65 @@
+{
+ "about": "Edits with outcomes worked out by hand from NIST SP 800-38E (XTS: no authentication, each block has its own tweak), Halevi's EME* paper (one change spreads over the whole data unit, no tag), NIST SP 800-38D (GCM: the tag covers the nonce, the ciphertext and the associated data) and RFC 5116, section 1.2 (an AEAD does not stop a replay). The page and the kit both have to reproduce them.",
+ "cases": [
+  {
+   "why": "XTS has no tag. A changed bit turns its own block into noise, and the read reports nothing.",
+   "case": {"mode": "XTS-AES", "sector": 3, "versions": [["ACCT 4417", "BALANCE 100", "HOLD NONE", "LIMIT 50"], ["ACCT 4417", "BALANCE 900", "HOLD NONE", "LIMIT 50"]], "edit": {"kind": "flip_bit", "block": 1}, "version_store": null},
+   "answer": "CORRUPTED_UNDETECTED"
+  },
+  {
+   "why": "EME2 spreads the change over the whole sector, but it has no tag either.",
+   "case": {"mode": "EME2", "sector": 3, "versions": [["ACCT 4417", "BALANCE 100", "HOLD NONE", "LIMIT 50"], ["ACCT 4417", "BALANCE 900", "HOLD NONE", "LIMIT 50"]], "edit": {"kind": "flip_bit", "block": 0}, "version_store": null},
+   "answer": "CORRUPTED_UNDETECTED"
+  },
+  {
+   "why": "XTS gives equal blocks of the same place equal ciphertext, so the copied block is the block that is already there.",
+   "case": {"mode": "XTS-AES", "sector": 0, "versions": [["ACCT 4417", "BALANCE 100", "HOLD NONE", "LIMIT 50"], ["ACCT 4417", "BALANCE 900", "HOLD NONE", "LIMIT 50"]], "edit": {"kind": "copy_block", "version": 1, "block": 2}, "version_store": null},
+   "answer": "NO_EFFECT"
+  },
+  {
+   "why": "The same copy under EME2: the two sectors have different ciphertext everywhere, so the copied block damages the whole sector.",
+   "case": {"mode": "EME2", "sector": 0, "versions": [["ACCT 4417", "BALANCE 100", "HOLD NONE", "LIMIT 50"], ["ACCT 4417", "BALANCE 900", "HOLD NONE", "LIMIT 50"]], "edit": {"kind": "copy_block", "version": 1, "block": 2}, "version_store": null},
+   "answer": "CORRUPTED_UNDETECTED"
+  },
+  {
+   "why": "The versions differ only in block 1, so copying that one block brings back all of version 1.",
+   "case": {"mode": "XTS-AES", "sector": 12, "versions": [["ACCT 4417", "BALANCE 100", "HOLD NONE", "LIMIT 50"], ["ACCT 4417", "BALANCE 900", "HOLD NONE", "LIMIT 50"]], "edit": {"kind": "copy_block", "version": 1, "block": 1}, "version_store": null},
+   "answer": "SUCCEEDS_CLEANLY"
+  },
+  {
+   "why": "Two fields differ and only one comes back: a readable mixture that nobody wrote.",
+   "case": {"mode": "XTS-AES", "sector": 12, "versions": [["ACCT 4417", "BALANCE 100", "HOLD FULL", "LIMIT 50"], ["ACCT 4417", "BALANCE 900", "HOLD NONE", "LIMIT 50"]], "edit": {"kind": "copy_block", "version": 1, "block": 1}, "version_store": null},
+   "answer": "CORRUPTED_UNDETECTED"
+  },
+  {
+   "why": "The whole old sector is genuine for this place, and EME2 has no version.",
+   "case": {"mode": "EME2", "sector": 7, "versions": [["ACCT 9002", "BALANCE 250", "HOLD PART", "LIMIT 500"], ["ACCT 9002", "BALANCE 100", "HOLD PART", "LIMIT 500"], ["ACCT 9002", "BALANCE 900", "HOLD PART", "LIMIT 500"]], "edit": {"kind": "restore_sector", "version": 1}, "version_store": null},
+   "answer": "SUCCEEDS_CLEANLY"
+  },
+  {
+   "why": "The tag of an old record is still valid. An AEAD does not say whether a record is current.",
+   "case": {"mode": "AES-GCM", "sector": 7, "versions": [["ACCT 9002", "BALANCE 250", "HOLD PART", "LIMIT 500"], ["ACCT 9002", "BALANCE 100", "HOLD PART", "LIMIT 500"]], "edit": {"kind": "restore_sector", "version": 1}, "version_store": null},
+   "answer": "SUCCEEDS_CLEANLY"
+  },
+  {
+   "why": "The sector number is in the associated data, so a record from another sector has a wrong tag.",
+   "case": {"mode": "AES-GCM", "sector": 7, "versions": [["ACCT 9002", "BALANCE 250", "HOLD PART", "LIMIT 500"], ["ACCT 9002", "BALANCE 100", "HOLD PART", "LIMIT 500"]], "edit": {"kind": "move_sector", "from_sector": 8}, "version_store": null},
+   "answer": "BAD_TAG"
+  },
+  {
+   "why": "Every write has a new nonce, so the old block does not fit even though its text is the same.",
+   "case": {"mode": "AES-GCM", "sector": 1, "versions": [["ACCT 1385", "BALANCE 100", "HOLD NONE", "LIMIT 50"], ["ACCT 1385", "BALANCE 100", "HOLD NONE", "LIMIT 50"]], "edit": {"kind": "copy_block", "version": 1, "block": 0}, "version_store": null},
+   "answer": "BAD_TAG"
+  },
+  {
+   "why": "The protected store expects version 3. It rejects version 1, although the text is the same as the latest text.",
+   "case": {"mode": "AES-GCM + version", "sector": 15, "versions": [["ACCT 1385", "BALANCE 100", "HOLD NONE", "LIMIT 50"], ["ACCT 1385", "BALANCE 900", "HOLD NONE", "LIMIT 50"], ["ACCT 1385", "BALANCE 100", "HOLD NONE", "LIMIT 50"]], "edit": {"kind": "restore_sector", "version": 1}, "version_store": "protected"},
+   "answer": "STALE_VERSION"
+  },
+  {
+   "why": "The attacker sets the version store back together with the sector, so nothing is left to notice.",
+   "case": {"mode": "AES-GCM + version", "sector": 15, "versions": [["ACCT 1385", "BALANCE 100", "HOLD NONE", "LIMIT 50"], ["ACCT 1385", "BALANCE 900", "HOLD NONE", "LIMIT 50"]], "edit": {"kind": "restore_sector", "version": 1}, "version_store": "attacker"},
+   "answer": "SUCCEEDS_CLEANLY"
+  }
+ ]
+}

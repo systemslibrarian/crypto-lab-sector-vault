@@ -110,6 +110,29 @@ exists to be broken. Do not use it to protect anything.
    because "protected" is load-bearing, and a panel that ended on a clean win
    would be lying.
 
+## Challenge: What Does the Read Return?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-sector-vault/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives | It must return |
+| --- | --- |
+| eight edits of stored sectors, each with its mode, all versions that were written, what the attacker changed, and who owns the version store | a list of eight outcomes in the words of act 5: `"NO_EFFECT"`, `"SUCCEEDS_CLEANLY"`, `"CORRUPTED_UNDETECTED"`, `"BAD_TAG"` or `"STALE_VERSION"` |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then writes every version with this page's own ciphers under fresh keys, makes the edit on the stored bytes and reads the sector again.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It asks what the edited bytes decrypt to, whether a tag covers them, and whether a store remembers the version. |
+| The starter, which answers `"BAD_TAG"` for everything | none | In every game all five outcomes appear. |
+| A program that lets the tag stop an old sector | none | In every game an old sector with a genuine tag is read without an error. |
+| The best guess without the facts | 1 in 21,840 | The answers are drawn first, and the 21,840 possible lists are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. `BAD_TAG` and `STALE_VERSION` mean that somebody notices. The other three mean that nobody does.
+
+The rules of the game are in `src/challenge/who-notices.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `sector-vault-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else Its source is in [`python/`](python/), with its own [README](python/README.md).
+
 ## When to Use It
 
 - **Use XTS** when you are encrypting a block device in place, the data unit is
@@ -210,7 +233,7 @@ The a11y and claims suites need a browser once:
 
 ## Build & Verify
 
-`npm test` runs **161 unit tests** across 15 files. **24 original tests are
+`npm test` runs the Python kit's tests and **173 unit tests** across 17 files. **24 original tests are
 known-answer tests against published vectors**, covering 16 vectors in total:
 
 | Source | File | What is pinned |
@@ -261,7 +284,7 @@ measures non-text contrast per border side, and checks reflow, which axe has no
 rule for. `e2e/nontext-baseline.ts` is **empty**, and that is the terminal state
 of its ratchet rather than an unrun check.
 
-`npm run test:claims` runs **25 tests that check the page tells the truth**,
+`npm run test:claims` runs the browser tests of the Challenge and **25 tests that check the page tells the truth**,
 built on independent re-derivation rather than internal agreement: the tweak
 ladder is re-checked with BigInt shifts instead of the source's byte-at-a-time
 carry chain, the damaged-block counter against an independent count of the cells
@@ -291,6 +314,13 @@ explained: a page-level check that only ever inspected block 0 (where α⁰ is t
 identity, so a broken ladder was invisible), an O(n²) test that timed out under
 load, and two unreachable failure branches in the check inventory, which were
 made reachable and tested rather than deleted or left dead.
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 16 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ## Performance
 

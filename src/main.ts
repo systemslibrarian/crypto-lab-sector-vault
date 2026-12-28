@@ -9,6 +9,7 @@ import { mountRelocatePanel } from './ui/panelRelocate.js';
 import { mountWatermarkPanel } from './ui/panelWatermark.js';
 import { mountComparisonPanel } from './ui/panelComparison.js';
 import { mountLogPanel, scopeCard } from './ui/panelScope.js';
+import { mountSectorVaultChallenge } from './student-challenge.js';
 
 const app = document.getElementById('app');
 if (!app) throw new Error('#app is missing from index.html');
@@ -43,6 +44,8 @@ const comparison = mountComparisonPanel();
 const log = mountLogPanel(ctx);
 panels.push(disk, flip, relocate, watermark, comparison, log);
 
+const challenge = h('section', { id: 'challenge' });
+
 const main = h('main', {}, [
   introCard(),
   disk.root,
@@ -53,6 +56,7 @@ const main = h('main', {}, [
   buildWideblockResearch(),
   log.root,
   scopeCard(),
+  challenge,
 ]);
 
 // The exhibit strip: a jump menu to every exhibit, in page order. The numbers
@@ -64,6 +68,7 @@ const exhibits: [id: string, title: string][] = [
   ['act-watermark', 'Watermarking'],
   ['act-compare', 'What integrity would actually buy you'],
   ['wideblock-research', 'EME2 wide-block comparison'],
+  ['challenge', 'Challenge'],
 ];
 const stripLinks = exhibits.map(([id, title], index) =>
   h('a', { class: 'exhibit-strip-item', href: `#${id}` }, [
@@ -79,6 +84,7 @@ const strip = h('nav', { class: 'exhibit-strip', 'aria-label': 'Exhibits' }, [
 // Related demos and the scripture footer. The hero, the strip and <main> go
 // in front of them, so all of it shares #app's column.
 app.prepend(heroBlock(), strip, main);
+mountSectorVaultChallenge(challenge);
 
 // The strip underlines the exhibit being read: the last one whose top has
 // passed just under the sticky top bar (each exhibit's scroll-margin-top).

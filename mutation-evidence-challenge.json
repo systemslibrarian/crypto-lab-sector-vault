@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-28T01:37:28.184Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "e592d8d7b77147e4aa27f5ded89bb807e9d7d5a3b23418e0fd966b873c358988",
+  "baselineArtifactSha256": "f88cb99507306bedfac5a05960d1a498ff6f03d1fe187fccb05cb27f9ab3871f",
+  "restoredArtifactSha256": "f88cb99507306bedfac5a05960d1a498ff6f03d1fe187fccb05cb27f9ab3871f",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "6267e58a099e962a45c4bae955853c24df2db6fa5d7b3f263b4a48f667906129",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/who-notices.ts",
+      "artifactSha256": "2eb57a3c52b2ae69ca82afdd9d73ef04ef1f414489da0003cdd29e7884903d11",
+      "failedTest": "is won in fresh games by the right rules, and never by a rule that lets the tag stop an old sector"
+    },
+    {
+      "name": "the attacker's version store is protected after all",
+      "file": "src/challenge/who-notices.ts",
+      "artifactSha256": "7addf698c66f7e6cbe2bc2964fc4da3391df3f267dbc9ae4427587879a0213e5",
+      "failedTest": "reproduces every edit that was worked out by hand, with the real ciphers"
+    },
+    {
+      "name": "the copied block comes from the latest version",
+      "file": "src/challenge/who-notices.ts",
+      "artifactSha256": "b2eeff6c6f978ff3ec1b8278ff08ecb9142a3769a8be4df53d8c0f44241d45e0",
+      "failedTest": "reproduces every edit that was worked out by hand, with the real ciphers"
+    },
+    {
+      "name": "EME2 decrypts the image before the edit",
+      "file": "src/challenge/who-notices.ts",
+      "artifactSha256": "2662de3f6f4efdece8cd6f77af54ddd2680be64b6ef1edbea6ad103a515eb93b",
+      "failedTest": "reproduces every edit that was worked out by hand, with the real ciphers"
+    }
+  ],
+  "allKilled": true
+}
