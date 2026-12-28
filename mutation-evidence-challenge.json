@@ -1,38 +1,38 @@
 {
-  "recordedAt": "2026-12-28T01:37:28.184Z",
+  "recordedAt": "2026-12-28T17:16:05.131Z",
   "testFile": "src/challenge",
   "sourceSha256": "e592d8d7b77147e4aa27f5ded89bb807e9d7d5a3b23418e0fd966b873c358988",
-  "baselineArtifactSha256": "f88cb99507306bedfac5a05960d1a498ff6f03d1fe187fccb05cb27f9ab3871f",
-  "restoredArtifactSha256": "f88cb99507306bedfac5a05960d1a498ff6f03d1fe187fccb05cb27f9ab3871f",
+  "baselineArtifactSha256": "acb58a2ff1cd43fa159d1feecaafd918f4e3df6ca3d287ec52088580123ece45",
+  "restoredArtifactSha256": "acb58a2ff1cd43fa159d1feecaafd918f4e3df6ca3d287ec52088580123ece45",
   "mutations": [
     {
       "name": "a game with a wrong prediction is won",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "6267e58a099e962a45c4bae955853c24df2db6fa5d7b3f263b4a48f667906129",
+      "artifactSha256": "17a86db2c185e89c39a28abb7cb5e7ecc3e3120b22bf9c224f91d3d50d8ff056",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a wrong prediction counts as right",
       "file": "src/challenge/who-notices.ts",
-      "artifactSha256": "2eb57a3c52b2ae69ca82afdd9d73ef04ef1f414489da0003cdd29e7884903d11",
+      "artifactSha256": "5f99376eb35e5568d628c09918c9ca6e9cdc977f2fa5821a38adf9b2e683bdac",
       "failedTest": "is won in fresh games by the right rules, and never by a rule that lets the tag stop an old sector"
     },
     {
       "name": "the attacker's version store is protected after all",
       "file": "src/challenge/who-notices.ts",
-      "artifactSha256": "7addf698c66f7e6cbe2bc2964fc4da3391df3f267dbc9ae4427587879a0213e5",
+      "artifactSha256": "f9eabebcd6ba09de1bd0acde031beafd940e5da4999c3ecd0df64b515c552e53",
       "failedTest": "reproduces every edit that was worked out by hand, with the real ciphers"
     },
     {
       "name": "the copied block comes from the latest version",
       "file": "src/challenge/who-notices.ts",
-      "artifactSha256": "b2eeff6c6f978ff3ec1b8278ff08ecb9142a3769a8be4df53d8c0f44241d45e0",
+      "artifactSha256": "fe494920c205fce0ebdbe6c0325f730c6bd0460c6a1e420ddea9585833d5bd47",
       "failedTest": "reproduces every edit that was worked out by hand, with the real ciphers"
     },
     {
       "name": "EME2 decrypts the image before the edit",
       "file": "src/challenge/who-notices.ts",
-      "artifactSha256": "2662de3f6f4efdece8cd6f77af54ddd2680be64b6ef1edbea6ad103a515eb93b",
+      "artifactSha256": "1030d0af33798ec2cd15290b12aaf6bfd8c43801793ed0bfa75426f8f082cddd",
       "failedTest": "reproduces every edit that was worked out by hand, with the real ciphers"
     }
   ],

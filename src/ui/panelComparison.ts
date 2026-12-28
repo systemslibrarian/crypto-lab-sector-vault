@@ -166,7 +166,7 @@ export function mountComparisonPanel(): { root: HTMLElement; refresh: () => void
         h('table', { class: 'matrix' }, [
           h('caption', {
             class: 'readout-note',
-            text: 'The first three are input validation: a data unit under 16 bytes, a key of the wrong length, or identical XTS key halves. Only XTS takes two key halves. BAD_TAG and STALE_VERSION are the checks for an adversary’s edited or replayed data that bare XTS lacks.',
+            text: 'The first three are input validation: a data unit under 16 bytes, a key of the wrong length, or identical XTS key halves. Only XTS has the first and the third: AES-GCM also takes data shorter than 16 bytes, and it uses one key. BAD_TAG and STALE_VERSION are the checks for an adversary’s edited or replayed data that bare XTS lacks.',
           }),
           h('thead', {}, [
             h('tr', {}, [
@@ -181,8 +181,9 @@ export function mountComparisonPanel(): { root: HTMLElement; refresh: () => void
               h('tr', {}, [
                 h('th', { scope: 'row', text: code }),
                 ...CONSTRUCTIONS.map((construction) => {
-                  const isSharedInputCode = code === 'MALFORMED_SECTOR' || code === 'KEY_LENGTH_INVALID';
-                  const has = isSharedInputCode || (code === 'KEY_COMPONENTS_EQUAL' && construction === 'xts') || observed.get(construction)?.has(code) === true;
+                  // AES-GCM has no smallest data length, so only the key length check is shared.
+                  const isXtsOnlyCode = code === 'MALFORMED_SECTOR' || code === 'KEY_COMPONENTS_EQUAL';
+                  const has = code === 'KEY_LENGTH_INVALID' || (isXtsOnlyCode && construction === 'xts') || observed.get(construction)?.has(code) === true;
                   return h('td', {}, [
                     verdictPill(has ? TONE_OK : TONE_ALARM, has ? 'available' : 'no such code'),
                   ]);

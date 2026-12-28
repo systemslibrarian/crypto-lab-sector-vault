@@ -328,9 +328,9 @@ Everything runs in the browser on 8 KB of data, so there is nothing to tune. The
 whole volume is 16 × 512 bytes = 512 AES blocks; encrypting or decrypting a
 sector is 32 block operations plus 32 GF(2¹²⁸) doublings, and the page
 re-decrypts every sector on every render without a measurable pause. Act 5 is
-the slowest thing here, and it is slow only in the sense that it awaits nine
-real WebCrypto operations before painting — which is why the gate waits on its
-table rather than on a timer.
+the slowest thing here, and it is slow only in the sense that it runs nine
+real experiments, six of them through WebCrypto, before painting — which is why
+the gate waits on its table rather than on a timer.
 
 ## Wide-block comparison
 
